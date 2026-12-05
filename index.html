@@ -63,10 +63,15 @@ button,a{font:inherit}.screen{min-height:100svh;display:flex;align-items:center;
 @media(max-width:480px){#invitation-film .video-card{max-width:100%;padding:10px}#invitation-film .video-frame{width:min(100%, min(78vw, 360px))}}.play{width:66px;height:48px;border-radius:14px;background:#e62136;color:white;display:grid;place-items:center;font-size:24px;margin-bottom:10px}.map-card{padding:16px;max-width:700px;margin:30px auto;text-align:left}.map-placeholder{height:230px;border-radius:18px;background:linear-gradient(25deg,#2b7180,#70b9b2 40%,#b4c5a2 41%,#5a9c9a 70%,#2c6e82);display:grid;place-items:center;color:#12333a;font:600 12px Montserrat;letter-spacing:2px}.map-card h3{font-size:30px;font-weight:400;margin:22px 8px 6px}.map-card p{font-size:19px;margin:5px 8px 18px;color:#d8c4d0}.tribute-easter{display:inline-grid;place-items:center;width:34px;height:34px;margin:18px auto 0;border:1px solid rgba(216,179,92,.38);border-radius:50%;background:linear-gradient(145deg,#5b3a27,#21101f);color:#f2d28a;font-size:17px;cursor:pointer;box-shadow:0 0 18px #d5a94d22;transition:transform .35s,box-shadow .35s}
 .tribute-easter:hover,.tribute-easter:focus-visible{transform:scale(1.12);box-shadow:0 0 22px #e6c47777;outline:none}
 .tribute-easter.playing{animation:tributePulse 1.2s ease-in-out infinite;box-shadow:0 0 26px #f1d28a99}
+.tribute-easter.second-ready{animation:tributePulse 1.8s ease-in-out infinite}
+.tribute-star-zoom{position:fixed;z-index:99999;left:50%;top:50%;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#f7d98e;font-size:28px;background:radial-gradient(circle,#fff5ce 0%,#d7a94d 42%,#6a431b 72%,transparent 74%);box-shadow:0 0 30px 12px #e9c36c88;pointer-events:none;transform:translate(-50%,-50%) scale(.4);opacity:0}
+.tribute-star-zoom.go{animation:starZoomClose 2.1s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes starZoomClose{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}65%{opacity:1;transform:translate(-50%,-50%) scale(14)}100%{opacity:1;transform:translate(-50%,-50%) scale(65)}}
 @keyframes tributePulse{50%{transform:scale(1.12);box-shadow:0 0 30px #f1d28acc}}
 .tribute-secret{max-height:0;overflow:hidden;opacity:0;color:#e8c77f;font:500 13px/1.65 Montserrat,sans-serif;letter-spacing:.35px;transition:max-height .7s ease,opacity .7s ease,margin .7s ease;max-width:340px;margin-left:auto;margin-right:auto;text-align:center}
 .tribute-secret .tribute-line{display:block;color:#f0dcae;font-size:13px;line-height:1.65;letter-spacing:.25px}
-.tribute-secret .tribute-end{display:block;margin-top:7px;color:#f4d17d;font-family:serif;font-size:25px;font-weight:800;letter-spacing:1px;text-shadow:0 0 12px #e9bd5a66}
+.tribute-secret .tribute-end{opacity:0;transition:opacity .8s ease;display:block;margin-top:7px;color:#f4d17d;font-family:serif;font-size:25px;font-weight:800;letter-spacing:1px;text-shadow:0 0 12px #e9bd5a66}
+.tribute-secret .tribute-end.revealed{opacity:1}
 .tribute-secret.show{max-height:150px;opacity:1;margin:12px auto 0}
 .footer{padding:60px 20px 110px;text-align:center;background:linear-gradient(#180b1d00,#3c1a34aa)}.footer .script{font-size:52px}.small{font:500 9px Montserrat;letter-spacing:2px;color:#bda5b5}
 @media(max-width:560px){.couple-grid{gap:10px}.person{padding:12px 9px 18px}.portrait{height:245px;max-width:100%}.person h3{font-size:23px}.person p{font-size:16px}.countdown{gap:7px}.timebox{padding:13px 2px}.timebox strong{font-size:31px}.timebox span{font-size:8px;letter-spacing:1px}.event{padding:20px 17px}.section{padding-top:85px}.gallery div{min-height:125px}}
@@ -103,7 +108,7 @@ body.locked .sound{display:none}#welcome{opacity:0;visibility:hidden;transition:
 <body class="locked">
 <div id="openFlash" aria-hidden="true"></div>
 <audio id="music" src="assets/agila-surendar-idicha-pacharasi.mp3?v=20261125" loop preload="auto"></audio>
-<audio id="tributeDialogueAudio" src="assets/rajini-dialogue.mp3" preload="auto"></audio>
+<audio id="tributeMagizhchiAudio" src="assets/rajini-magizhchi.mp3" preload="auto"></audio>
 <button class="sound" id="soundBtn">♫ SOUND OFF</button>
 <section class="screen hero" id="top">
  <div class="eyebrow">THE WEDDING CELEBRATION</div>
@@ -143,15 +148,45 @@ body.locked .sound{display:none}#welcome{opacity:0;visibility:hidden;transition:
 <section class="section" id="invitation-film"><div class="eyebrow">A MESSAGE FROM THE COUPLE</div><h2 class="section-title">A Special Invitation</h2><p class="sub">A little invitation film from Agila &amp; Surendar, made with love.</p><div class="video-card"><div class="video-frame"><iframe id="invitationVideoEmbed" src="https://www.youtube.com/embed/gsRG5FgASmg?rel=0" title="A Special Invitation from Agila and Surendar" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="text-link" href="https://youtube.com/shorts/gsRG5FgASmg" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">WATCH INVITATION VIDEO ON YOUTUBE ↗</a></div></section>
 <section class="section" id="film"><div class="eyebrow">OUR STORY</div><h2 class="section-title">A Special Glimpse</h2><p class="sub">A special glimpse of the moments that led us here.</p><div class="video-card"><div class="video-frame"><iframe id="youtubeEmbed" src="https://www.youtube.com/embed/2aAmJrqh_RA?start=2076&rel=0" title="Wedding celebration video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a id="youtubeLink" class="text-link" href="https://youtu.be/2aAmJrqh_RA?si=dc3CcuPtltDxxxNd&t=2076" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">WATCH ON YOUTUBE ↗</a></div></section>
 <section class="section" id="location"><div class="eyebrow">JOIN THE CELEBRATION</div><h2 class="section-title">Venue & Travel</h2><div class="map-card"><div class="venue-image-frame"><img class="venue-map-image" src="assets/venue-map.jpg" alt="R.V. Mahal venue and map location" loading="lazy"></div><h3 id="venueName">Wedding Venue</h3><p id="venueAddress">Venue address will be updated here.</p><a class="gold-btn" id="mapLink" href="https://maps.google.com/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin:4px 8px 16px">GET DIRECTIONS</a><hr style="border:0;border-top:1px solid var(--line)"><h3 style="font-size:27px">Travel Notes</h3><p>We look forward to welcoming you. Please arrive a little early for the celebrations.</p></div></section>
-<footer class="footer"><div class="eyebrow">WITH LOVE & BLESSINGS</div><div class="script" id="footerNames">Bride & Groom</div><div class="divider"><span>❧</span></div><div class="small">WE CAN'T WAIT TO CELEBRATE WITH YOU</div><p><button class="gold-btn" id="calendarBtn" style="margin-top:25px">＋ ADD TO CALENDAR</button></p><button class="tribute-easter" id="tributeEaster" type="button" aria-label="A little hidden surprise">✦</button><div class="tribute-secret" id="tributeSecret" aria-live="polite"><span class="tribute-line">Vaazhkaiyila mela pogurathukku thevaiyaana oru pidippukku per thaan marriage...</span><strong class="tribute-end">மகிழ்ச்சி</strong></div></footer>
+<footer class="footer"><div class="eyebrow">WITH LOVE & BLESSINGS</div><div class="script" id="footerNames">Bride & Groom</div><div class="divider"><span>❧</span></div><div class="small">WE CAN'T WAIT TO CELEBRATE WITH YOU</div><p><button class="gold-btn" id="calendarBtn" style="margin-top:25px">＋ ADD TO CALENDAR</button></p><button class="tribute-easter" id="tributeEaster" type="button" aria-label="A little hidden surprise">✦</button><div class="tribute-secret" id="tributeSecret" aria-live="polite"><strong class="tribute-end">மகிழ்ச்சி</strong></div></footer>
 <script>
 // EDITABLE DEMO DETAILS — update these values when the final names/photos/links are ready.
 const WEDDING={bride:'Agila',groom:'Surendar',date:'2026-12-13T06:00:00',dateLabel:'13 DECEMBER 2026',timeLabel:'6:00 AM – 7:30 AM',brideFamily:"D/o. Jothimani - Latha",groomFamily:"S/o. Arjunan - Aachiyammal",venue:'R.V. Mahal',address:'Thirunallar Road, Thakkalur',mapUrl:'https://maps.app.goo.gl/zSMbHDfGV9v2oDRg6?g_st=aw',youtubeUrl:'https://youtu.be/2aAmJrqh_RA?si=dc3CcuPtltDxxxNd&t=2076'};
 const fullNames=WEDDING.groom+' & '+WEDDING.bride;['heroNames','welcomeNames','footerNames'].forEach(id=>document.getElementById(id).textContent=fullNames);document.getElementById('brideName').textContent=WEDDING.bride;document.getElementById('groomName').textContent=WEDDING.groom;document.getElementById('brideFamily').textContent=WEDDING.brideFamily;document.getElementById('groomFamily').textContent=WEDDING.groomFamily;document.getElementById('dateText').textContent=WEDDING.dateLabel;document.getElementById('welcomeDate').textContent='RECEPTION · 12 DECEMBER 2026 · 7:00 PM ONWARDS';document.getElementById('timeText').textContent=WEDDING.timeLabel;document.getElementById('venueName').textContent=WEDDING.venue;document.getElementById('venueAddress').textContent=WEDDING.address;document.getElementById('mapLink').href=WEDDING.mapUrl;document.getElementById('youtubeLink').href=WEDDING.youtubeUrl;
-const tributeEaster=document.getElementById('tributeEaster'),tributeSecret=document.getElementById('tributeSecret'),tributeDialogueAudio=document.getElementById('tributeDialogueAudio');
-let tributePlayed=false, musicWasPlayingBeforeTribute=false;
-function finishTribute(){tributeSecret.classList.add('show');tributeEaster.textContent='★';tributeEaster.classList.remove('playing');if(musicWasPlayingBeforeTribute){audio.play().then(()=>{soundBtn.textContent='♫ SOUND ON'}).catch(()=>{soundBtn.textContent='♫ TAP TO PLAY'})}else{soundBtn.textContent=audio.paused?'♫ SOUND OFF':'♫ SOUND ON'}}
-tributeEaster.addEventListener('click',async()=>{if(tributePlayed)return;tributePlayed=true;tributeEaster.disabled=true;tributeEaster.classList.add('playing');musicWasPlayingBeforeTribute=!audio.paused;if(musicWasPlayingBeforeTribute){audio.pause();soundBtn.textContent='♫ SOUND OFF'}tributeDialogueAudio.loop=false;tributeDialogueAudio.currentTime=0;tributeDialogueAudio.onended=finishTribute;try{await tributeDialogueAudio.play()}catch(e){finishTribute()}});
+const tributeEaster=document.getElementById('tributeEaster'),tributeSecret=document.getElementById('tributeSecret'),tributeMagizhchiAudio=document.getElementById('tributeMagizhchiAudio');
+let tributeStage=0,musicWasPlayingBeforeTribute=false;
+async function playFirstTribute(){
+  // First tap: reveal only the Tamil word. No dialogue text or voice-over here.
+  tributeStage=1;
+  tributeSecret.classList.add('show');
+  tributeSecret.querySelector('.tribute-end').classList.add('revealed');
+  tributeEaster.textContent='★';
+  tributeEaster.classList.remove('playing');
+  tributeEaster.classList.add('second-ready');
+}
+async function playSecondTribute(){
+  // Second tap: play the supplied Magizhchi clip once, zoom the star, then restart the cover.
+  tributeStage=2;
+  tributeEaster.disabled=true;
+  tributeEaster.classList.remove('second-ready');
+  musicWasPlayingBeforeTribute=!audio.paused;
+  if(musicWasPlayingBeforeTribute){audio.pause();soundBtn.textContent='♫ SOUND OFF'}
+  const zoom=document.createElement('div');
+  zoom.className='tribute-star-zoom';
+  zoom.textContent='★';
+  document.body.appendChild(zoom);
+  requestAnimationFrame(()=>zoom.classList.add('go'));
+  tributeMagizhchiAudio.loop=false;
+  tributeMagizhchiAudio.currentTime=0;
+  let reloaded=false;
+  const closePage=()=>{if(reloaded)return;reloaded=true;setTimeout(()=>location.reload(),250)};
+  tributeMagizhchiAudio.onended=closePage;
+  try{await tributeMagizhchiAudio.play();}
+  catch(e){closePage();}
+  // Fallback for browsers that fail to fire ended; do not cut off a normal playback.
+  setTimeout(()=>{if(!reloaded && tributeMagizhchiAudio.ended)closePage()},Math.max(3000,(tributeMagizhchiAudio.duration||1)*1000+500));
+}
+tributeEaster.addEventListener('click',()=>{if(tributeStage===0)playFirstTribute();else if(tributeStage===1)playSecondTribute()});
 // Smooth, lightweight ambient rose/gold petals. Keep a controlled number alive.
 function petal(){if(document.querySelectorAll('.petal').length>34)return;const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.setProperty('--duration',(9+Math.random()*7)+'s');document.body.appendChild(p);setTimeout(()=>p.remove(),17000)}for(let i=0;i<13;i++)setTimeout(petal,i*260);setInterval(petal,520);
 // Reference-style cinematic opening: flash + zoom + a burst of rose/gold petals. No scrolling.
